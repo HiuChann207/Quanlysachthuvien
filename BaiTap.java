@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class BTT9 {
+public class BaiTap {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         ArrayList<Sach> danhSachSach = new ArrayList<>();
@@ -12,7 +12,7 @@ public class BTT9 {
             System.out.println("1. Nhap Sach Giao Khoa");
             System.out.println("2. Nhap Sach Tham Khao");
             System.out.println("3. Hien thi cac sach");
-            System.out.println("4. Tinh tong thanh tien cho tung loai");
+            System.out.println("4. Tinh tong thanh tien");
             System.out.println("5. Tinh trung binh cong don gia cua cac sach tham khao");
             System.out.println("6. Xuat ra cac sach giao khoa cua nha xuat ban X");
             System.out.println("0. Thoat");
@@ -60,6 +60,7 @@ public class BTT9 {
                     }
                     System.out.println("Tong thanh tien Sach Giao Khoa: " + tongTienSGK);
                     System.out.println("Tong thanh tien Sach Tham Khao: " + tongTienSTK);
+                    System.out.println("Tong thanh tien: " + (tongTienSGK+ tongTienSTK));
                     break;
 
                 case 5:

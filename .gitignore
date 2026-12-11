@@ -1,6 +1,7 @@
 # Compiled class file
 *.class
-
+tempCodeRunnerFile.java
+.vscode/
 # Log file
 *.log
 

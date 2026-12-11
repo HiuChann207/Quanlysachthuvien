@@ -1,0 +1,3 @@
+interface IThanhTien {
+    double tinhThanhTien();
+}

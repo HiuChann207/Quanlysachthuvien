@@ -1,90 +1,52 @@
 import java.util.Scanner;
 
-public class sach {
-    // Các thuộc tính của lớp sach
-    private  String maSach;
-    private String tieuDe;
-    private String tacGia;
-    private Integer namXuatBan;
-    private Integer soLuong;
+public abstract class Sach implements IThanhTien{
+    protected String maSach;
+    protected String ngayNhap;
+    protected double donGia;
+    protected int soLuong;
+    protected String nhaXuatBan;
 
-    // các thuộc tính getters, setters
-    public String getMasach(){
-        return maSach;
+    //Constructors
+    public Sach() {
     }
-    public void setMasach(String maSach){
+
+    public Sach(String maSach, String ngayNhap, double donGia, int soLuong, String nhaXuatBan) {
         this.maSach = maSach;
-    }
-    public String getTieude(){
-        return tieuDe;
-    }
-    public void setTieude(String tieuDe){
-        this.tieuDe = tieuDe;
-    }
-    public String getTacgia(){
-        return tacGia;
-    }
-    public void setTacgia(String tacGia){
-        this.tacGia = tacGia;
-    }
-    public Integer getNamXuatBan(){
-        return namXuatBan;
-    }
-    public void setNamXuatBan(int namXuatBan){
-        int CurrentYear = 2026;
-        if (namXuatBan > 0 && namXuatBan < CurrentYear) {
-            this.namXuatBan = namXuatBan;
-        }
-        else{
-            System.out.print("Nhap lai");
-        }
-    }
-    public Integer getSoLuong(){
-        return soLuong;
-    }
-    public void setSoLuong(int soLuong){
-        if(soLuong>=0)
-            this.soLuong = soLuong;
-        else
-            System.out.print("Nhap lai");
-    }//end getters setters
-    
-    // Các constructor
-    public sach(String maSach, String tieuDe, String tacGia, int namXuatBan, int soLuong){
-        this.maSach = maSach;
-        this.tieuDe = tieuDe;
-        this.tacGia = tacGia;
-        this.namXuatBan = namXuatBan;
+        this.ngayNhap = ngayNhap;
+        this.donGia = donGia;
         this.soLuong = soLuong;
+        this.nhaXuatBan = nhaXuatBan;
     }
 
-    public sach(){
-
+    // Phương thức
+    public String getNhaXuatBan() {
+        return nhaXuatBan;
     }
 
-    // Các phương thức
-    public void hienThiThongTin() {
-            System.out.print("Ma sach: " + maSach);
-            System.out.print("\nTieu de: " + tieuDe);
-            System.out.print("\nTac gia: " + tacGia);
-            System.out.print("\nNam xuat ban: " + namXuatBan);
-            System.out.print("\nSo luong: " + soLuong);
-            System.out.print("\n--------------------\n");
+    public double getDonGia() {
+        return donGia;
     }
 
-    public void nhapThongTin(){
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Nhap ma sach: ");
+    public void nhap(Scanner sc) {
+        System.out.print("Ma sach: ");
         maSach = sc.nextLine();
-        System.out.print("Nhap tieu de: ");
-        tieuDe = sc.nextLine();
-        System.out.print("Nhap tac gia: ");
-        tacGia = sc.nextLine();
-        System.out.print("Nhap nam xuat ban: ");
-        namXuatBan = sc.nextInt();
-        System.out.print("Nhap so luong: ");
+        System.out.print("Ngay nhap: ");
+        ngayNhap = sc.nextLine();
+        System.out.print("Don gia: ");
+        donGia = sc.nextDouble();
+        System.out.print("So luong: ");
         soLuong = sc.nextInt();
-        sc.close();
+        sc.nextLine();
+        System.out.print("Nha xuat ban: ");
+        nhaXuatBan = sc.nextLine();
+    }
+
+    public void xuat() {
+        System.out.print("\nMa sach: " + maSach);
+        System.out.print("\nNgay nhap: " + ngayNhap);
+        System.out.print("\nDon gia: " + donGia);
+        System.out.print("\nSo luong: " + soLuong);
+        System.out.print("\nNXB: " + nhaXuatBan);
     }
 }
-
